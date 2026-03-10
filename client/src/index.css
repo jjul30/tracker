@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import url('https://unpkg.com/leaflet@1.9.4/dist/leaflet.css');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+
+    /* Bold, Vibrant Color Palette */
+    --background: 240 20% 98%;
+    --foreground: 240 50% 10%;
+    
+    /* Electric Indigo */
+    --primary: 250 85% 60%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Neon Cyan */
+    --secondary: 190 90% 50%;
+    --secondary-foreground: 240 50% 10%;
+    
+    /* Hot Pink Accent */
+    --accent: 330 80% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Bright White Cards with slight transparency */
+    --card: 0 0% 100%;
+    --card-foreground: 240 50% 10%;
+    
+    --muted: 240 10% 90%;
+    --muted-foreground: 240 10% 40%;
+    
+    --border: 240 20% 90%;
+    --ring: 250 85% 60%;
+    
+    --destructive: 350 80% 55%;
+    --success: 150 80% 45%;
+
+    --radius: 1rem;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased min-h-screen flex flex-col;
+    font-family: var(--font-body);
+    background-image: 
+      radial-gradient(at 0% 0%, hsla(250, 85%, 60%, 0.1) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, hsla(190, 90%, 50%, 0.1) 0px, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply tracking-tight;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-white/80 backdrop-blur-md border border-white/40 shadow-xl shadow-indigo-900/5;
+  }
+  
+  .glass-dark {
+    @apply bg-slate-900/90 backdrop-blur-md border border-slate-700/50 shadow-2xl shadow-black/20 text-white;
+  }
+}
+
+/* Fix for Leaflet controls z-index overlapping with React modals */
+.leaflet-container {
+  z-index: 10 !important;
+  font-family: var(--font-body) !important;
+}
+.leaflet-top, .leaflet-bottom {
+  z-index: 10 !important;
+}
+
+/* Custom Marker Styles */
+.custom-marker {
+  @apply relative flex items-center justify-center;
+}
+.marker-pulse {
+  @apply absolute w-full h-full rounded-full animate-ping opacity-50;
+}
+.marker-dot {
+  @apply relative z-10 w-4 h-4 rounded-full border-2 border-white shadow-md;
+}
